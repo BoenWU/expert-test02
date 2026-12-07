@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>请假申请单 · 人事管理</title>
+<style>
+  :root {
+    --brand: #276FF5; --brand-hover: #5797FF; --brand-active: #104CCC; --brand-bg: #E0EFFF;
+    --error: #FB2323; --error-bg: #FFDBE0; --warning: #FF991C; --warning-bg: #FFF1D4;
+    --success: #1BA854; --success-bg: #DCFAE4; --link: #0E5FD8; --emphasis: #FF5F1F;
+    --text-1: #212121; --text-2: #666666; --text-3: #999999; --text-4: #B2B2B2;
+    --border: #D9D9D9; --divider: #E5E5E5; --page-bg: #F5F5F5; --content-bg: #FFFFFF;
+    --font: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    --radius: 2px; --control-height: 32px; --gap-col: 24px; --gap-row: 16px; --padding: 16px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--font); font-size: 14px; line-height: 1.5;
+    color: var(--text-1); background: var(--page-bg); min-width: 1280px;
+  }
+
+  /* 顶部应用导航 */
+  .topbar {
+    height: 48px; background: #1F2937; color: #fff;
+    display: flex; align-items: center; gap: 24px; padding: 0 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+  .brand-mark {
+    width: 22px; height: 22px; border-radius: 2px; background: var(--brand);
+    display: grid; place-items: center; font-size: 12px; font-weight: 700;
+  }
+  .nav-apps { display: flex; gap: 4px; }
+  .nav-app {
+    height: 32px; display: inline-flex; align-items: center; gap: 6px;
+    padding: 0 10px; border-radius: 2px; font-size: 12px; color: #D1D5DB;
+  }
+  .nav-app.current { background: rgba(255,255,255,.14); color: #fff; }
+  .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 16px; font-size: 12px; color: #D1D5DB; }
+
+  /* 页签 */
+  .tabs { height: 36px; background: #fff; border-bottom: 1px solid var(--divider); display: flex; align-items: stretch; padding: 0 12px; }
+  .tab {
+    display: inline-flex; align-items: center; gap: 8px; padding: 0 12px;
+    font-size: 12px; color: var(--text-2); border-bottom: 2px solid transparent;
+  }
+  .tab.active { color: var(--brand); border-bottom-color: var(--brand); background: #F8FBFF; }
+  .tab-close { color: var(--text-4); font-size: 12px; }
+
+  /* 单据区域 */
+  .page { padding: 12px; }
+  .sheet {
+    background: var(--content-bg); border: 1px solid var(--divider); border-radius: var(--radius);
+    min-height: 640px; display: flex; flex-direction: column;
+  }
+
+  .sheet-head {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px 12px; border-bottom: 1px solid var(--divider);
+  }
+  .crumb { font-size: 12px; color: var(--text-3); }
+  .sheet-title { font-size: 16px; font-weight: 600; color: var(--text-1); margin: 0; }
+  .status-tag {
+    display: inline-flex; align-items: center; height: 22px; padding: 0 8px;
+    font-size: 12px; border-radius: 2px; color: var(--text-2); background: #F5F5F5; border: 1px solid var(--divider);
+  }
+  .head-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+
+  /* 按钮 */
+  .btn {
+    height: var(--control-height); padding: 0 16px; border-radius: var(--radius);
+    border: 1px solid var(--border); background: #fff; color: var(--text-1);
+    font-family: var(--font); font-size: 12px; line-height: 1; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { border-color: var(--brand-hover); color: var(--brand); }
+  .btn:focus-visible { outline: none; border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand-bg); }
+  .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .btn.primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); color: #fff; }
+  .btn.primary:active { background: var(--brand-active); border-color: var(--brand-active); }
+  .btn.ghost { border-color: transparent; color: var(--link); padding: 0 8px; }
+  .btn:disabled, .btn[aria-disabled="true"] {
+    background: var(--page-bg); border-color: var(--border); color: var(--text-4); cursor: not-allowed;
+  }
+  .btn .chev { display: inline-block; width: 8px; height: 8px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg) translateY(-1px); }
+  .more-wrap { position: relative; }
+  .more-menu {
+    position: absolute; top: 36px; right: 0; z-index: 5; min-width: 120px;
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: 0 4px 12px rgba(0,0,0,.12); padding: 4px 0;
+  }
+  .more-item { padding: 6px 12px; font-size: 12px; color: var(--text-1); white-space: nowrap; }
+  .more-item:hover { background: var(--brand-bg); color: var(--brand); }
+  .more-item.disabled { color: var(--text-4); }
+  .more-item .tag { margin-left: 6px; font-size: 11px; color: var(--text-4); }
+
+  /* 表单面板 */
+  .panel { padding: var(--padding); border-bottom: 1px solid var(--divider); }
+  .panel-title { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: var(--text-1); }
+  .panel-hint { margin-left: 8px; font-size: 12px; font-weight: 400; color: var(--text-3); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-row) var(--gap-col); }
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .field.full { grid-column: 1 / -1; }
+  .label { font-size: 12px; line-height: 18px; color: var(--text-2); }
+  .label .req { color: var(--error); margin-right: 2px; }
+  .control {
+    height: var(--control-height); border: 1px solid var(--border); border-radius: var(--radius);
+    background: #fff; display: flex; align-items: center; padding: 0 8px; gap: 6px;
+    font-size: 14px; color: var(--text-1);
+  }
+  .control .placeholder { color: var(--text-4); flex: 1; }
+  .control.readonly { background: var(--page-bg); color: var(--text-3); }
+  .control:focus-within { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand-bg); }
+  .control .value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .control .suffix { display: inline-flex; align-items: center; gap: 4px; color: var(--text-3); }
+  .control .unit { font-size: 12px; color: var(--text-3); padding-left: 6px; border-left: 1px solid var(--divider); }
+  .icon { width: 14px; height: 14px; flex: none; stroke: var(--text-3); fill: none; stroke-width: 1.4; }
+  .textarea {
+    min-height: 88px; border: 1px solid var(--border); border-radius: var(--radius);
+    background: #fff; padding: 8px; font-size: 14px; color: var(--text-4); line-height: 1.5;
+  }
+  .counter { font-size: 12px; color: var(--text-3); text-align: right; }
+
+  /* 状态说明 */
+  .state-note {
+    margin: 0 16px 16px; padding: 10px 12px; font-size: 12px; line-height: 20px;
+    color: var(--text-2); background: var(--brand-bg); border: 1px solid #B3D5FF; border-radius: var(--radius);
+  }
+  .state-note strong { color: var(--text-1); font-weight: 600; }
+
+  /* 底部操作栏 */
+  .sheet-foot {
+    margin-top: auto; display: flex; align-items: center; gap: 8px;
+    padding: 12px 16px; border-top: 1px solid var(--divider); background: #FCFCFC;
+  }
+  .foot-hint { font-size: 12px; color: var(--text-3); }
+  .foot-actions { margin-left: auto; display: flex; gap: 8px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><span class="brand-mark">K</span>金蝶云苍穹</div>
+  <nav class="nav-apps">
+    <span class="nav-app">首页</span>
+    <span class="nav-app current">人事管理</span>
+    <span class="nav-app">系统管理</span>
+  </nav>
+  <div class="topbar-right">
+    <span>请假管理</span>
+    <span>张烨</span>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active">请假申请单 <span class="tab-close">×</span></div>
+  <div class="tab">请假申请单列表 <span class="tab-close">×</span></div>
+</div>
+
+<main class="page">
+  <section class="sheet" aria-label="请假申请单">
+
+    <header class="sheet-head">
+      <div>
+        <div class="crumb">人事管理 / 请假管理</div>
+        <h1 class="sheet-title">请假申请单</h1>
+      </div>
+      <span class="status-tag">暂存</span>
+      <div class="head-actions">
+        <button class="btn primary" type="button">保存</button>
+        <button class="btn" type="button">提交</button>
+        <button class="btn" type="button" aria-disabled="true">审核</button>
+        <div class="more-wrap">
+          <button class="btn" type="button" aria-expanded="true">更多 <span class="chev"></span></button>
+          <div class="more-menu" role="menu" aria-label="更多操作">
+            <div class="more-item disabled" role="menuitem" aria-disabled="true">反审核<span class="tag">仅已审核</span></div>
+            <div class="more-item" role="menuitem">删除</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="panel">
+      <h2 class="panel-title">基本信息<span class="panel-hint">新建单据，业务必填项在提交时校验</span></h2>
+      <div class="grid">
+
+        <div class="field">
+          <label class="label" for="applicant"><span class="req">*</span>申请人</label>
+          <div class="control" id="applicant">
+            <span class="value">张烨</span>
+            <span class="suffix">
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h7l3 3v9H3z"/><path d="M10 2v3h3"/></svg>
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="applyDept"><span class="req">*</span>申请部门</label>
+          <div class="control" id="applyDept">
+            <span class="value">人事部</span>
+            <span class="suffix">
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h7l3 3v9H3z"/><path d="M10 2v3h3"/></svg>
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="leaveType"><span class="req">*</span>请假类型</label>
+          <div class="control" id="leaveType">
+            <span class="placeholder">请选择</span>
+            <span class="suffix">
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="startDate"><span class="req">*</span>开始日期</label>
+          <div class="control" id="startDate">
+            <span class="placeholder">yyyy-mm-dd</span>
+            <span class="suffix">
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="endDate"><span class="req">*</span>结束日期</label>
+          <div class="control" id="endDate">
+            <span class="placeholder">yyyy-mm-dd</span>
+            <span class="suffix">
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="leaveDays"><span class="req">*</span>请假天数</label>
+          <div class="control" id="leaveDays">
+            <span class="placeholder">0.0</span>
+            <span class="unit">天</span>
+          </div>
+        </div>
+
+        <div class="field full">
+          <label class="label" for="leaveReason"><span class="req">*</span>请假事由</label>
+          <div class="textarea" id="leaveReason">请填写请假原因，最多 500 字</div>
+          <div class="counter">0 / 500</div>
+        </div>
+
+      </div>
+    </div>
+
+    <p class="state-note">
+      <strong>填写口径：</strong>请假天数按天录入，支持 0.5 天颗粒度，不按起止日期自动折算；结束日期不能早于开始日期；请假类型为单选。单据保存为暂存，提交后进入已提交状态，审核通过后字段只读。
+    </p>
+
+    <footer class="sheet-foot">
+      <span class="foot-hint">保存后状态为暂存，提交时校验必填项</span>
+      <div class="foot-actions">
+        <button class="btn primary" type="button">保存</button>
+        <button class="btn" type="button">提交</button>
+        <button class="btn" type="button">退出</button>
+      </div>
+    </footer>
+
+  </section>
+</main>
+
+</body>
+</html>

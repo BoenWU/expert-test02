@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 2,
+  "receiptId": "requirements:1",
+  "receiptType": "cosmic-requirements",
+  "specId": "cosmic-development-spec",
+  "graphRevision": 16,
+  "actionId": "requirements",
+  "inputRevision": 0,
+  "stateVersion": 1,
+  "outcome": "passed",
+  "contentHash": "sha256:f3ed7dfb55ff3fb756b106ee55b335f3cd4ef7a217b2b69cba7100e30ae4b91d",
+  "createdAt": "2026-12-07T05:47:22.883Z",
+  "timing": {
+    "startedAt": "2026-12-07T05:40:17.935Z",
+    "completedAt": "2026-12-07T05:47:22.883Z",
+    "durationMs": 424948
+  },
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000168/prototype/index.html",
+      "bytes": 12774,
+      "sha256": "sha256:92050e406260f74e00502bf3fa0ddb5466fe6d8a8bdd28c6d16a3c593acf5b50",
+      "title": "请假申请单 · 人事管理"
+    },
+    {
+      "path": "docs/wi-t1000168/请假申请单-PRD.md",
+      "bytes": 21005,
+      "sha256": "sha256:fde39e60cfd4d2e8d3d95c2ed236e382181b2e18e628c7a3761b1a55d7d9cfb7",
+      "title": "请假申请单"
+    }
+  ],
+  "verification": [
+    {
+      "checkId": "requirements-artifact-structure",
+      "status": "passed"
+    },
+    {
+      "checkId": "prototype-render-1280",
+      "status": "passed"
+    },
+    {
+      "checkId": "requirements-review",
+      "status": "passed"
+    },
+    {
+      "checkId": "basedata-identity-resolution",
+      "status": "blocked"
+    },
+    {
+      "checkId": "requirements:clarification",
+      "status": "passed",
+      "readiness": {
+        "mode": "document",
+        "semanticHash": "sha256:fde39e60cfd4d2e8d3d95c2ed236e382181b2e18e628c7a3761b1a55d7d9cfb7",
+        "revision": 1
+      }
+    }
+  ]
+}
